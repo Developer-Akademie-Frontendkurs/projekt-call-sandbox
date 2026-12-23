@@ -5,6 +5,7 @@ import markdown from '@eslint/markdown';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
+import { tailwind4 } from 'tailwind-csstree';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
@@ -56,6 +57,7 @@ export default defineConfig([
         files: ['**/*.css'],
         plugins: { css },
         language: 'css/css',
+        languageOptions: { customSyntax: tailwind4 },
         extends: ['css/recommended'],
         rules: {
             'css/no-unmatchable-selectors': 'off',

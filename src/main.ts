@@ -1,5 +1,3 @@
-import './style.css';
+import { initTheme } from './shared/theme';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <h1>Hello Vite + TypeScript!</h1>
-`;
+initTheme();

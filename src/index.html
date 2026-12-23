@@ -1,13 +1,82 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>projekt-call-sandbox</title>
-	</head>
-	<body>
-		<div id="app"></div>
-		<script type="module" src="main.ts"></script>
-	</body>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sandbox</title>
+        <!-- Setzt das Theme vor dem ersten Anzeigen, damit nichts aufblitzt -->
+        <script>
+            try {
+                const theme = localStorage.getItem('theme');
+                const dunkel = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.classList.toggle('dark', dunkel);
+            } catch {}
+        </script>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <header class="border-b border-line">
+            <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6">
+                <a href="/" class="py-2.5 text-lg font-medium tracking-tight">Sandbox</a>
+                <button type="button" data-theme-toggle aria-label="Theme wechseln" class="flex h-11 cursor-pointer items-center gap-4 text-sm">
+                    <span class="border-b border-accent py-1 text-ink dark:border-transparent dark:text-muted">Hell</span>
+                    <span class="border-b border-transparent py-1 text-muted dark:border-accent dark:text-ink">Dunkel</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="mx-auto w-full max-w-7xl flex-1 px-6 pt-24 pb-32">
+            <div class="mb-24 flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
+                <h1 class="max-w-3xl flex-1 basis-80 text-4xl leading-none font-light tracking-tighter text-balance md:text-7xl">Entwicklung, einfach gezeigt.</h1>
+                <p class="basis-80 text-pretty text-muted">Jede Unterseite greift einen Aspekt aus dem Projekt heraus und stellt ihn an einem kleinen Beispiel nach.</p>
+            </div>
+
+            <nav aria-label="Inhaltsverzeichnis" class="group/liste border-t border-accent">
+                <!-- Für jedes neue Thema einen dieser Links kopieren -->
+                <a
+                    href="/themen/123-test/"
+                    class="group/zeile flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-4.5 transition-colors duration-200 group-hover/liste:text-muted hover:text-accent"
+                >
+                    <span class="w-18 shrink-0 text-sm text-accent tabular-nums">01</span>
+                    <span class="flex min-w-0 flex-1 basis-56 flex-col gap-2 transition-transform duration-300 group-hover/zeile:translate-x-4">
+                        <span class="text-2xl font-light tracking-tight md:text-4xl">123 Test</span>
+                        <span class="flex flex-wrap gap-x-6 text-sm text-muted tabular-nums">
+                            <span>Erstellt am 23.12.2026</span>
+                            <span>Zuletzt geändert am 23.12.2026</span>
+                        </span>
+                    </span>
+                    <span class="basis-90 text-muted">Test test 123 noch ein Test</span>
+                    <svg aria-hidden="true" class="hidden size-6 shrink-0 self-center stroke-accent md:block" viewBox="0 0 24 24" fill="none" stroke-width="1.25">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+                <a
+                    href="/themen/example-2/"
+                    class="group/zeile flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-4.5 transition-colors duration-200 group-hover/liste:text-muted hover:text-accent"
+                >
+                    <span class="w-18 shrink-0 text-sm text-accent tabular-nums">02</span>
+                    <span class="flex min-w-0 flex-1 basis-56 flex-col gap-2 transition-transform duration-300 group-hover/zeile:translate-x-4">
+                        <span class="text-2xl font-light tracking-tight md:text-4xl">Example 2</span>
+                        <span class="flex flex-wrap gap-x-6 text-sm text-muted tabular-nums">
+                            <span>Erstellt am [TT.MM.JJJJ]</span>
+                            <span>Zuletzt geändert am [TT.MM.JJJJ]</span>
+                        </span>
+                    </span>
+                    <span class="basis-90 text-muted">[Worum es geht, in wenigen Worten]</span>
+                    <svg aria-hidden="true" class="hidden size-6 shrink-0 self-center stroke-accent md:block" viewBox="0 0 24 24" fill="none" stroke-width="1.25">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+            </nav>
+        </main>
+
+        <footer class="border-t border-line">
+            <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-6 py-8 text-sm text-muted">
+                <span>Sandbox zum Projekt-Call</span>
+                <span>Beispiele zum Ausprobieren, nicht für die Produktion</span>
+            </div>
+        </footer>
+
+        <script type="module" src="./main.ts"></script>
+    </body>
 </html>

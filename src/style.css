@@ -1,1 +1,136 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Der Kopfbereich einer Themenseite bleibt nur stehen, wenn darunter genug Platz zum Lesen ist */
+@custom-variant fest (@media (width >= 900px) and (height >= 720px));
+
+:root {
+    /* Abstand für Sprungziele und das feststehende Inhaltsverzeichnis */
+    --anker: 24px;
+    color-scheme: light;
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #0f0c24;
+    --muted: #71717a;
+    --line: #e4e4e7;
+    --accent: #c2410c;
+    --string: #6d28d9;
+}
+
+/* 81px ist die Kopfleiste, --kopf-hoehe setzt inhaltsverzeichnis.ts */
+@media (width >= 900px) and (height >= 720px) {
+    :root {
+        --anker: calc(81px + var(--kopf-hoehe, 264px) + 48px);
+    }
+}
+
+.dark {
+    color-scheme: dark;
+    --bg: #080614;
+    --surface: #100d20;
+    --ink: #f5f3ff;
+    --muted: #a5a2c0;
+    --line: #231f3d;
+    --accent: #fb923c;
+    --string: #c4b5fd;
+}
+
+@theme inline {
+    --font-sans: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Geist Mono Variable', Menlo, Consolas, monospace;
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+}
+
+@layer base {
+    body {
+        @apply flex min-h-dvh flex-col bg-bg font-sans text-ink antialiased;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-accent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+@layer components {
+    .knopf {
+        @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-line px-4 text-muted transition-colors duration-200;
+        @apply hover:border-muted hover:bg-surface hover:text-ink active:border-ink;
+    }
+    .knopf-haupt {
+        --knopf: var(--accent);
+        @apply border-(--knopf) bg-(--knopf) px-6 font-medium text-bg;
+
+        &:hover {
+            --knopf: color-mix(in srgb, var(--accent) 82%, var(--ink));
+            @apply border-(--knopf) bg-(--knopf) text-bg;
+        }
+        &:active {
+            --knopf: color-mix(in srgb, var(--accent) 68%, var(--ink));
+            @apply border-(--knopf);
+        }
+    }
+}
+
+/* Farben und Schrift für playground-elements */
+@layer components {
+    playground-preview,
+    playground-tab-bar,
+    playground-file-editor {
+        --playground-bar-height: 48px;
+        --playground-border: none;
+        --playground-highlight-color: var(--accent);
+        --playground-tab-bar-background: transparent;
+        --playground-tab-bar-foreground-color: var(--muted);
+        --playground-tab-bar-active-color: var(--ink);
+        --playground-tab-bar-indicator-color: var(--accent);
+        --playground-code-font-family: 'Geist Mono Variable', Menlo, Consolas, monospace;
+        --playground-code-font-size: 14px;
+        --playground-code-line-height: 24px;
+        --playground-code-line-padding: 0 24px 0 12px;
+        --playground-code-padding: 24px 0;
+        --playground-code-background: var(--surface);
+        --playground-code-selection-background: var(--line);
+        --playground-code-cursor-color: var(--accent);
+        --playground-code-linenumber-color: var(--muted);
+        --playground-code-default-color: var(--ink);
+        --playground-code-keyword-color: var(--accent);
+        --playground-code-operator-color: var(--accent);
+        --playground-code-atom-color: var(--accent);
+        --playground-code-number-color: var(--accent);
+        --playground-code-tag-color: var(--string);
+        --playground-code-string-color: var(--string);
+        --playground-code-string-2-color: var(--string);
+        --playground-code-comment-color: var(--muted);
+        --playground-code-meta-color: var(--muted);
+        --playground-code-qualifier-color: var(--muted);
+        --playground-code-attribute-color: var(--ink);
+        --playground-code-builtin-color: var(--ink);
+        --playground-code-callee-color: var(--ink);
+        --playground-code-def-color: var(--ink);
+        --playground-code-local-color: var(--ink);
+        --playground-code-property-color: var(--ink);
+        --playground-code-type-color: var(--ink);
+        --playground-code-variable-color: var(--ink);
+        --playground-code-variable-2-color: var(--ink);
+        --playground-code-variable-3-color: var(--ink);
+    }
+    playground-preview::part(preview-toolbar) {
+        display: none;
+    }
+    [data-gross] playground-file-editor {
+        --playground-code-font-size: 18px;
+        --playground-code-line-height: 32px;
+    }
+}
