@@ -3,7 +3,8 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>[Titel des Themas] – Sandbox</title>
+        <link rel="icon" href="/favicon.png" type="image/svg+xml" />
+        <title>[Titel des Themas] – Coding Sandbox</title>
         <!-- Setzt das Theme vor dem ersten Anzeigen, damit nichts aufblitzt -->
         <script>
             try {
@@ -17,8 +18,12 @@
     <body>
         <header class="z-30 border-b border-line bg-bg fest:sticky fest:top-0">
             <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6">
-                <a href="/" class="py-2.5 text-lg font-medium tracking-tight">Sandbox</a>
-                <button type="button" data-theme-toggle aria-label="Theme wechseln" class="flex h-11 cursor-pointer items-center gap-4 text-sm">
+                <div class="flex items-center gap-3">
+                    <img src="../../assets/img/logo.png" alt="Logo" class="h-10 w-auto" />
+                    <a href="/" class="py-2.5 text-2xl font-medium tracking-tight">Coding Sandbox</a>
+                </div>
+
+                <button type="button" data-theme-toggle aria-label="Theme wechseln" class="flex h-11 cursor-pointer items-center gap-4 text-md">
                     <span class="border-b border-accent py-1 text-ink dark:border-transparent dark:text-muted">Hell</span>
                     <span class="border-b border-transparent py-1 text-muted dark:border-accent dark:text-ink">Dunkel</span>
                 </button>
@@ -28,10 +33,10 @@
         <main class="mx-auto w-full max-w-7xl flex-1 px-6 pb-32">
             <!-- Bleibt auf ausreichend großen Bildschirmen beim Scrollen stehen -->
             <div data-kopf class="z-20 border-b border-accent bg-bg pt-12 pb-16 fest:sticky fest:top-[81px] fest:pt-6 fest:pb-8">
-                <a href="/" class="group inline-flex min-h-11 items-center gap-3 text-sm text-muted transition-colors duration-200 hover:text-ink focus-visible:text-ink">
+                <a href="/" class="group inline-flex min-h-11 items-center gap-3 text-md text-muted transition-colors duration-200 hover:text-ink focus-visible:text-ink">
                     <svg
                         aria-hidden="true"
-                        class="size-5 stroke-accent transition-transform duration-300 group-hover:-translate-x-1 group-focus-visible:-translate-x-1 motion-reduce:transition-none"
+                        class="size-6 stroke-accent transition-transform duration-300 group-hover:-translate-x-1 group-focus-visible:-translate-x-1 motion-reduce:transition-none"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke-width="1.5"
@@ -43,23 +48,23 @@
 
                 <div class="mt-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 fest:mt-6">
                     <div class="max-w-3xl flex-1 basis-80">
-                        <span class="mb-4 block text-sm text-accent tabular-nums">[Nr.]</span>
+                        <span class="mb-4 block text-lg text-accent tabular-nums">[Nr.]</span>
                         <h1 class="text-4xl leading-none font-light tracking-tighter text-balance md:text-6xl">[Titel des Themas]</h1>
-                        <div class="mt-6 flex flex-wrap gap-x-6 text-sm text-muted tabular-nums">
+                        <div class="mt-6 flex flex-wrap gap-x-6 text-md text-muted tabular-nums">
                             <span>Erstellt am [TT.MM.JJJJ]</span>
                             <span>Zuletzt geändert am [TT.MM.JJJJ]</span>
                         </div>
                     </div>
-                    <p class="basis-80 text-pretty text-muted">[Ein Satz: Was zeigt diese Seite, und warum ist das im Projekt wichtig?]</p>
+                    <p class="basis-80 text-lg text-pretty text-muted">[Ein Satz: Was zeigt diese Seite, und warum ist das im Projekt wichtig?]</p>
                 </div>
             </div>
 
             <div class="grid gap-x-16 gap-y-12 pt-16 fest:pt-12 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]">
                 <!-- Bleibt ab 900 px Breite beim Scrollen stehen -->
-                <nav aria-label="Auf dieser Seite" data-inhalt-nav class="flex flex-col self-start text-sm min-[900px]:sticky min-[900px]:top-8 fest:top-(--anker)">
-                    <span class="pb-3 text-muted">Auf dieser Seite</span>
+                <nav aria-label="Auf dieser Seite" data-inhalt-nav class="flex flex-col self-start text-md min-[900px]:sticky min-[900px]:top-8 fest:top-(--anker)">
+                    <span class="pb-3 text-lg text-muted">Auf dieser Seite</span>
                     <a href="#thema" class="border-l border-line py-2.5 pl-4 text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink">Worum es geht</a>
-                    <a href="#ausprobieren" class="border-l border-line py-2.5 pl-4 text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink"
+                    <a href="#ausprobieren" class="border-l border-line py-2.5 pl-4 font-medium text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink"
                         >Ausprobieren und Beispiel</a
                     >
                     <a href="#code" class="border-l border-line py-2.5 pl-4 text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink">Im Code</a>
@@ -68,7 +73,7 @@
 
                 <div class="flex min-w-0 flex-col gap-24">
                     <section id="thema" class="scroll-mt-(--anker)">
-                        <h2 class="mb-6 text-3xl font-light tracking-tight">Worum es geht</h2>
+                        <h2 class="mb-6 text-3xl font-medium tracking-tight">Worum es geht</h2>
                         <p class="max-w-2xl text-lg text-pretty">
                             [Das Problem in zwei bis vier Sätzen. Erst die Situation aus dem Projekt, dann was dabei schiefgehen kann. Fachbegriffe beim ersten Auftreten kurz
                             erklären.]
@@ -76,7 +81,7 @@
                     </section>
 
                     <section id="ausprobieren" class="scroll-mt-(--anker)">
-                        <h2 class="mb-6 text-3xl font-light tracking-tight">Ausprobieren und Beispiel</h2>
+                        <h2 class="mb-6 text-3xl font-medium tracking-tight">Ausprobieren und Beispiel</h2>
                         <p class="max-w-2xl text-lg text-pretty">[Kurze Anleitung: Was soll man eingeben oder anklicken, und worauf soll man achten?]</p>
                         <!-- Führt demo.html und script.js aus, siehe main.ts -->
                         <playground-preview project="projekt" class="mt-8 h-60 border border-line bg-surface">
@@ -85,7 +90,7 @@
                     </section>
 
                     <section id="code" class="scroll-mt-(--anker)">
-                        <h2 class="mb-6 text-3xl font-light tracking-tight">Im Code</h2>
+                        <h2 class="mb-6 text-3xl font-medium tracking-tight">Im Code</h2>
                         <p class="max-w-2xl text-lg text-pretty">[Ein Satz dazu, welche Stelle im Code entscheidend ist.]</p>
                         <!-- Derselbe Code zum Bearbeiten: Änderungen erscheinen oben im Beispiel -->
                         <playground-project id="projekt"></playground-project>
@@ -120,7 +125,7 @@
                                         class="h-(--editor-hoehe,16rem) group-data-gross/code:h-auto group-data-gross/code:min-h-0 group-data-gross/code:flex-1"
                                     ></playground-file-editor>
                                 </div>
-                                <div class="mt-4 flex min-h-11 flex-none flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
+                                <div class="mt-4 flex min-h-11 flex-none flex-wrap items-center justify-between gap-x-6 gap-y-3 text-,d">
                                     <p data-status aria-live="polite" class="text-muted">Du kannst den Code direkt ändern und in diesem Browser speichern.</p>
                                     <div class="flex flex-wrap gap-3">
                                         <button type="button" data-loeschen hidden class="knopf">
@@ -137,7 +142,7 @@
                     </section>
 
                     <section id="merken" class="scroll-mt-(--anker)">
-                        <h2 class="mb-6 text-3xl font-light tracking-tight">Merken</h2>
+                        <h2 class="mb-6 text-3xl font-medium tracking-tight">Merken</h2>
                         <ul class="border-t border-line">
                             <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
                                 <span class="flex-1 basis-56 text-lg">[Merksatz 1]</span>
