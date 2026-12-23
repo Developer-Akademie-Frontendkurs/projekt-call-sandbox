@@ -1,0 +1,33 @@
+{
+	"name": "projekt-call-sandbox",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview"
+	},
+	"devDependencies": {
+		"@eslint/css": "^2.0.1",
+		"@eslint/docker": "^0.2.0",
+		"@eslint/js": "^10.0.1",
+		"@eslint/json": "^2.1.2",
+		"@eslint/markdown": "^9.1.0",
+		"@eslint/shell": "^0.2.0",
+		"@types/node": "^26.6.12",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-prettier": "^5.5.7",
+		"globals": "^17.15.1",
+		"prettier": "3.10.3",
+		"typescript": "~7.1.2",
+		"typescript-eslint": "^8.77.0",
+		"vite": "^8.4.5",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@tailwindcss/vite": "^4.3.5",
+		"tailwindcss": "^4.3.5"
+	}
+}
