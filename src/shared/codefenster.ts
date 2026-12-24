@@ -2,7 +2,7 @@
  * Lässt sich das Codefenster auf die ganze Fenstergröße bringen. Die Seite dahinter behält ihre Höhe
  * und ist solange nicht bedienbar. Das Aussehen steuert das Attribut data-gross.
  */
-export function initCodefenster(): void {
+export function initCodefenster(signal?: AbortSignal): void {
     const fenster = document.querySelector<HTMLElement>('[data-codefenster]');
     const knopf = fenster?.querySelector<HTMLButtonElement>('[data-vergroessern]');
     const platzhalter = fenster?.parentElement;
@@ -26,10 +26,19 @@ export function initCodefenster(): void {
     });
 
     // Hat der Editor Escape schon selbst verwendet, etwa für die Suche, bleibt das Fenster groß
-    addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || event.defaultPrevented || !fenster.hasAttribute('data-gross')) return;
-        setzeGross(false);
-        knopf.focus();
+    addEventListener(
+        'keydown',
+        (event) => {
+            if (event.key !== 'Escape' || event.defaultPrevented || !fenster.hasAttribute('data-gross')) return;
+            setzeGross(false);
+            knopf.focus();
+        },
+        { ...(signal && { signal }) },
+    );
+
+    // Verlässt man die Seite mit großem Fenster, darf die nächste Seite nicht gesperrt bleiben
+    signal?.addEventListener('abort', () => {
+        if (fenster.hasAttribute('data-gross')) setzeGross(false);
     });
 }
 

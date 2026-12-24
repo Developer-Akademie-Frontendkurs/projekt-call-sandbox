@@ -54,8 +54,8 @@ function ohneGeruest(html: string): string {
     return html.replace(START, '').replace(END, '');
 }
 
-/** Gespeichert wird pro Seite und nur in diesem Browser. */
-const STORAGE_KEY = `sandbox:${location.pathname}`;
+/** Gespeichert wird pro Seite und nur in diesem Browser. Erst beim Aufruf berechnet, weil die SPA den Pfad wechselt. */
+const storageKey = (): string => `sandbox:${location.pathname}`;
 
 function istVollstaendig(value: unknown, namen: string[]): value is Dateien {
     if (typeof value !== 'object' || value === null) return false;
@@ -65,7 +65,7 @@ function istVollstaendig(value: unknown, namen: string[]): value is Dateien {
 
 function ladeStand(namen: string[]): Dateien | null {
     try {
-        const stand: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+        const stand: unknown = JSON.parse(localStorage.getItem(storageKey()) ?? 'null');
         return istVollstaendig(stand, namen) ? stand : null;
     } catch {
         return null;
@@ -74,7 +74,7 @@ function ladeStand(namen: string[]): Dateien | null {
 
 function speichereStand(stand: Dateien): boolean {
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stand));
+        localStorage.setItem(storageKey(), JSON.stringify(stand));
         return true;
     } catch {
         return false;
@@ -83,7 +83,7 @@ function speichereStand(stand: Dateien): boolean {
 
 function loescheStand(): void {
     try {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(storageKey());
     } catch {
         // Ohne Speicher gibt es auch nichts zu löschen
     }
@@ -95,7 +95,7 @@ function finde<T extends Element>(selector: string, type: new () => T): T {
     return element;
 }
 
-export function zeigeBeispiel(dateien: Dateien): void {
+export function zeigeBeispiel(dateien: Dateien, signal?: AbortSignal): void {
     const projekt = finde('playground-project', PlaygroundProject);
     const vorschau = finde('playground-preview', PlaygroundPreview);
     const editor = finde('playground-file-editor', PlaygroundFileEditor);
@@ -166,19 +166,27 @@ export function zeigeBeispiel(dateien: Dateien): void {
     // Der Editor wird so hoch wie die längste Datei
     const zeilen = Math.max(...namen.map((name) => original[name]?.split('\n').length ?? 0));
     editor.style.setProperty('--editor-hoehe', `${String(Math.min(Math.max(zeilen, 6), 24) * 24 + 56)}px`);
-    (initCodefenster as () => void)();
+    initCodefenster(signal);
 
     const sendeFarben = (): void => {
         vorschau.iframe?.contentWindow?.postMessage({ farben: farben() }, '*');
     };
-    new MutationObserver(sendeFarben).observe(document.documentElement, { attributeFilter: ['class'] });
-
-    addEventListener('message', (event: MessageEvent<{ beispielHoehe?: unknown } | null>) => {
-        const hoehe = event.data?.beispielHoehe;
-        if (typeof hoehe !== 'number' || !Number.isFinite(hoehe) || event.source !== vorschau.iframe?.contentWindow) return;
-        vorschau.style.height = `${String(Math.min(Math.max(hoehe, 96), 800))}px`;
-        sendeFarben();
+    const themeBeobachter = new MutationObserver(sendeFarben);
+    themeBeobachter.observe(document.documentElement, { attributeFilter: ['class'] });
+    signal?.addEventListener('abort', () => {
+        themeBeobachter.disconnect();
     });
+
+    addEventListener(
+        'message',
+        (event: MessageEvent<{ beispielHoehe?: unknown } | null>) => {
+            const hoehe = event.data?.beispielHoehe;
+            if (typeof hoehe !== 'number' || !Number.isFinite(hoehe) || event.source !== vorschau.iframe?.contentWindow) return;
+            vorschau.style.height = `${String(Math.min(Math.max(hoehe, 96), 800))}px`;
+            sendeFarben();
+        },
+        { ...(signal && { signal }) },
+    );
 
     zeigeCode(ladeStand(namen) ?? original);
 }

@@ -4,6 +4,8 @@ export type ViewInstance = {
     setTitle: (title: string) => void;
     onInit: () => Promise<void>;
     getHtml: () => Promise<string>;
+    afterRender: () => void;
+    onDestroy: () => void;
 };
 
 export type StaticRoute = {

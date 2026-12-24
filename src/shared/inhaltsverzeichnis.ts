@@ -1,5 +1,5 @@
 /** Hält das Inhaltsverzeichnis einer Themenseite aktuell und passt es an die Höhe des Kopfbereichs an. */
-export function initInhaltsverzeichnis(): void {
+export function initInhaltsverzeichnis(signal?: AbortSignal): void {
     const kopf = document.querySelector<HTMLElement>('[data-kopf]');
     const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-inhalt-nav] a')];
     const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
@@ -22,12 +22,16 @@ export function initInhaltsverzeichnis(): void {
 
     // Lange Titel machen den Kopfbereich höher. Verzeichnis und Sprungziele richten sich danach.
     if (kopf) {
-        new ResizeObserver(() => {
+        const beobachter = new ResizeObserver(() => {
             document.documentElement.style.setProperty('--kopf-hoehe', `${String(kopf.offsetHeight)}px`);
             update();
-        }).observe(kopf);
+        });
+        beobachter.observe(kopf);
+        signal?.addEventListener('abort', () => {
+            beobachter.disconnect();
+        });
     }
 
-    addEventListener('scroll', update, { passive: true });
+    addEventListener('scroll', update, { passive: true, ...(signal && { signal }) });
     update();
 }

@@ -2,6 +2,7 @@ import { Match, Params, Route, ViewInstance } from './router.interface';
 
 export class Router {
     private readonly routes: Route[];
+    private currentView: ViewInstance | null = null;
 
     constructor(routes: Route[]) {
         this.routes = routes;
@@ -64,8 +65,11 @@ export class Router {
         }
 
         const view: ViewInstance = match.route.kind === 'dynamic' ? new match.route.view(this.getParams(match)) : new match.route.view();
+        this.currentView?.onDestroy();
         await view.onInit();
         contentContainer.innerHTML = await view.getHtml();
+        this.currentView = view;
+        view.afterRender();
     }
 
     private getPotentialMatches(locationPath: string): Match[] {
@@ -78,9 +82,11 @@ export class Router {
     }
 
     private async handleLinkClick(event: MouseEvent): Promise<void> {
-        if ((event.target as HTMLElement).matches('a[data-link]')) {
+        // closest(), damit auch Klicks auf Elemente innerhalb des Links zählen
+        const link: HTMLAnchorElement | null = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-link]');
+        if (link) {
             event.preventDefault();
-            await this.navigateTo((event.target as HTMLAnchorElement).href);
+            await this.navigateTo(link.pathname);
         }
     }
 }
