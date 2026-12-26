@@ -8,25 +8,25 @@ import { VorlageView } from './views/_VorlageView/Vorlage';
 initTheme();
 
 const routes: Route[] = [
-    {
-        path: '/',
-        kind: 'static',
-        view: HomeView,
-    },
-    {
-        path: '/xss',
-        kind: 'static',
-        view: XssView,
-    },
+  {
+    path: '/',
+    kind: 'static',
+    view: HomeView,
+  },
+  {
+    path: '/xss',
+    kind: 'static',
+    view: XssView,
+  },
 ];
 
 // Die Vorlage ist nur im Dev-Server erreichbar und kommt nicht in den Build
 if (import.meta.env.DEV) {
-    routes.push({
-        path: '/_vorlage',
-        kind: 'static',
-        view: VorlageView,
-    });
+  routes.push({
+    path: '/_vorlage',
+    kind: 'static',
+    view: VorlageView,
+  });
 }
 
 const router = new Router(routes);

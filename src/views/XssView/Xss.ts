@@ -7,19 +7,19 @@ import html from './demo.html?raw';
 import js from './script.js?raw';
 
 export class XssView extends AbstractView {
-    constructor() {
-        super();
-        this.setTitle('XSS - Cross-Site Scripting');
-    }
+  constructor() {
+    super();
+    this.setTitle('XSS - Cross-Site Scripting');
+  }
 
-    afterRender(): void {
-        initInhaltsverzeichnis(this.abort.signal);
-        zeigeBeispiel({ 'demo.html': html, 'script.js': js }, this.abort.signal);
-    }
+  afterRender(): void {
+    initInhaltsverzeichnis(this.abort.signal);
+    zeigeBeispiel({ 'demo.html': html, 'script.js': js }, this.abort.signal);
+  }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
-    async getHtml(): Promise<string> {
-        return /*html*/ `
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async getHtml(): Promise<string> {
+    return /*html*/ `
             <main class="mx-auto w-full max-w-7xl flex-1 px-6 pb-32">
             <!-- Bleibt auf ausreichend großen Bildschirmen beim Scrollen stehen -->
             <div data-kopf class="z-20 border-b border-accent bg-bg pt-12 pb-16 fest:sticky fest:top-20.25 fest:pt-6 fest:pb-8">
@@ -155,5 +155,5 @@ export class XssView extends AbstractView {
             </div>
         </main>
         `;
-    }
+  }
 }

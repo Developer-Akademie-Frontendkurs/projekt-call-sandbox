@@ -15,19 +15,20 @@ import html from './demo.html?raw';
 import js from './script.js?raw';
 
 export class VorlageView extends AbstractView {
-    constructor() {
-        super();
-        this.setTitle('[Titel des Themas] – Coding Sandbox');
-    }
+  constructor() {
+    super();
+    // TODO: Titel der Seite setzen
+    this.setTitle('[Titel des Themas] – Coding Sandbox');
+  }
 
-    afterRender(): void {
-        initInhaltsverzeichnis(this.abort.signal);
-        zeigeBeispiel({ 'demo.html': html, 'script.js': js }, this.abort.signal);
-    }
+  afterRender(): void {
+    initInhaltsverzeichnis(this.abort.signal);
+    zeigeBeispiel({ 'demo.html': html, 'script.js': js }, this.abort.signal);
+  }
 
-    // eslint-disable-next-line @typescript-eslint/require-await
-    async getHtml(): Promise<string> {
-        return /*html*/ `
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async getHtml(): Promise<string> {
+    return /*html*/ `
             <main class="mx-auto w-full max-w-7xl flex-1 px-6 pb-32">
             <!-- Bleibt auf ausreichend großen Bildschirmen beim Scrollen stehen -->
             <div data-kopf class="z-20 border-b border-accent bg-bg pt-12 pb-16 fest:sticky fest:top-20.25 fest:pt-6 fest:pb-8">
@@ -46,13 +47,16 @@ export class VorlageView extends AbstractView {
 
                 <div class="mt-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 fest:mt-6">
                     <div class="max-w-3xl flex-1 basis-80">
+                        <!--TODO: Nr. und Titel eintragen-->
                         <span class="mb-4 block text-lg text-accent tabular-nums">[Nr.]</span>
                         <h1 class="text-4xl leading-none font-light tracking-tighter text-balance md:text-6xl">[Titel des Themas]</h1>
                         <div class="mt-6 flex flex-wrap gap-x-6 text-md text-muted tabular-nums">
+                            <!--TODO: "Erstellt am" und "Zuletzt geändert am" anpassen-->
                             <span>Erstellt am [TT.MM.JJJJ]</span>
                             <span>Zuletzt geändert am [TT.MM.JJJJ]</span>
                         </div>
                     </div>
+                    <!--TODO: Kurzbeschreibung anpassen-->
                     <p class="basis-80 text-lg text-pretty text-muted">[Ein Satz: Was zeigt diese Seite, und warum ist das im Projekt wichtig?]</p>
                 </div>
             </div>
@@ -72,6 +76,7 @@ export class VorlageView extends AbstractView {
                 <div class="flex min-w-0 flex-col gap-24">
                     <section id="thema" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Worum es geht</h2>
+                        <!--Beschreibung anpassen-->
                         <p class="max-w-2xl text-lg text-pretty">
                             [Das Problem in zwei bis vier Sätzen. Erst die Situation aus dem Projekt, dann was dabei schiefgehen kann. Fachbegriffe beim ersten Auftreten kurz
                             erklären.]
@@ -80,6 +85,7 @@ export class VorlageView extends AbstractView {
 
                     <section id="ausprobieren" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Ausprobieren und Beispiel</h2>
+                        <!--TODO: Kurzanleitung Umsetzung-->
                         <p class="max-w-2xl text-lg text-pretty">[Kurze Anleitung: Was soll man eingeben oder anklicken, und worauf soll man achten?]</p>
                         <!-- Führt demo.html und script.js aus, siehe afterRender() -->
                         <playground-preview project="projekt" class="mt-8 h-60 border border-line bg-surface">
@@ -89,6 +95,7 @@ export class VorlageView extends AbstractView {
 
                     <section id="code" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Im Code</h2>
+                        <!--TODO: Welche Stelle im Code ist entscheidend?-->
                         <p class="max-w-2xl text-lg text-pretty">[Ein Satz dazu, welche Stelle im Code entscheidend ist.]</p>
                         <!-- Derselbe Code zum Bearbeiten: Änderungen erscheinen oben im Beispiel -->
                         <playground-project id="projekt"></playground-project>
@@ -143,6 +150,7 @@ export class VorlageView extends AbstractView {
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Merken</h2>
                         <ul class="border-t border-line">
                             <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
+                              <!--TODO: Merksätze und Begründungen anpassen-->
                                 <span class="flex-1 basis-56 text-lg">[Merksatz 1]</span>
                                 <span class="flex-2 basis-80 text-pretty text-muted">[Kurze Begründung]</span>
                             </li>
@@ -160,5 +168,5 @@ export class VorlageView extends AbstractView {
             </div>
         </main>
         `;
-    }
+  }
 }

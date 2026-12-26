@@ -1,0 +1,50 @@
+[
+  {
+    "nr": "01",
+    "title": "XSS - Cross-Site Scripting",
+    "short_description": "XSS (Cross-Site Scripting) ist eine Sicherheitslücke, bei der Angreifer schädlichen Code in eine Website einschleusen können.",
+    "created_at": "23.12.2026",
+    "updated_at": "23.12.2026",
+    "description": "XSS wird meist über nicht ausreichend geprüfte oder maskierte Eingaben eingeführt, die eine Website später als Inhalt anzeigt – etwa in Kommentaren, Suchfeldern oder Profilen. Dadurch kann eingeschleuster JavaScript-Code im Browser ausgeführt werden, häufig bei der Person, die die manipulierte Seite oder den Inhalt aufruft.",
+    "instruction": "Anleitung für den Code",
+    "code_note": "Welche Stelle im Code ist entscheidend?",
+    "learnings": [
+      {
+        "title": "Merksatz 1",
+        "description": "kurze Beschreibung 1"
+      },
+      {
+        "title": "Merksatz ",
+        "description": "kurze Beschreibung 2"
+      },
+      {
+        "title": "Merksatz 3",
+        "description": "kurze Beschreibung 3"
+      }
+    ]
+  },
+  {
+    "nr": "02",
+    "title": "Test 2",
+    "short_description": "Test 2 Kurzbeschreibung",
+    "created_at": "26.12.2026",
+    "updated_at": "26.12.2026",
+    "description": "Test 2 Beschreibung",
+    "instruction": "Anleitung für den Code",
+    "code_note": "Welche Stelle im Code ist entscheidend?",
+    "learnings": [
+      {
+        "title": "Merksatz 1",
+        "description": "kurze Beschreibung 1"
+      },
+      {
+        "title": "Merksatz ",
+        "description": "kurze Beschreibung 2"
+      },
+      {
+        "title": "Merksatz 3",
+        "description": "kurze Beschreibung 3"
+      }
+    ]
+  }
+]
