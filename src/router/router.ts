@@ -19,7 +19,19 @@ export class Router {
     await this.render();
   }
 
-  private pathToRegex: (path: string) => RegExp = (path: string): RegExp => new RegExp('^' + path.replace(/\//g, '\\/').replace(/:\w+/g, '([^/]+)') + '$');
+  private pathToRegex: (path: string) => RegExp = (path: string): RegExp => {
+    const regexPath: string = path
+      .split('/')
+      .map((segment: string): string => {
+        if (/^:\w+$/.test(segment)) {
+          return '([^/]+)';
+        }
+        return segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      })
+      .join('/');
+
+    return new RegExp(`^${regexPath}$`);
+  };
 
   getParams: (match: Match) => Params = (match: Match): Params => {
     const values: string[] = match.result?.slice(1) ?? [];
