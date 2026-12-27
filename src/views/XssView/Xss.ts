@@ -1,39 +1,29 @@
-<!doctype html>
-<html lang="de">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.png" type="image/svg+xml" />
-        <title>[Titel des Themas] – Coding Sandbox</title>
-        <!-- Setzt das Theme vor dem ersten Anzeigen, damit nichts aufblitzt -->
-        <script>
-            try {
-                const theme = localStorage.getItem('theme');
-                const dunkel = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.classList.toggle('dark', dunkel);
-            } catch {}
-        </script>
-        <link rel="stylesheet" href="/style.css" />
-    </head>
-    <body>
-        <header class="z-30 border-b border-line bg-bg fest:sticky fest:top-0">
-            <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6">
-                <div class="flex items-center gap-3">
-                    <img src="../../assets/img/logo.png" alt="Logo" class="h-10 w-auto" />
-                    <a href="/" class="py-2.5 text-2xl font-medium tracking-tight">Coding Sandbox</a>
-                </div>
+import { zeigeBeispiel } from '../../shared/beispiel';
+import { initInhaltsverzeichnis } from '../../shared/inhaltsverzeichnis';
+import AbstractView from '../AbstractView';
 
-                <button type="button" data-theme-toggle aria-label="Theme wechseln" class="flex h-11 cursor-pointer items-center gap-4 text-md">
-                    <span class="border-b border-accent py-1 text-ink dark:border-transparent dark:text-muted">Hell</span>
-                    <span class="border-b border-transparent py-1 text-muted dark:border-accent dark:text-ink">Dunkel</span>
-                </button>
-            </div>
-        </header>
+// Diese Dateien laufen als Beispiel und erscheinen bearbeitbar unter „Im Code“.
+import html from './demo.html?raw';
+import js from './script.js?raw';
 
-        <main class="mx-auto w-full max-w-7xl flex-1 px-6 pb-32">
+export class XssView extends AbstractView {
+  constructor() {
+    super();
+    this.setTitle('XSS - Cross-Site Scripting');
+  }
+
+  afterRender(): void {
+    initInhaltsverzeichnis(this.abort.signal);
+    zeigeBeispiel({ 'demo.html': html, 'script.js': js }, this.abort.signal);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async getHtml(): Promise<string> {
+    return /*html*/ `
+            <main class="mx-auto w-full max-w-7xl flex-1 px-6 pb-32">
             <!-- Bleibt auf ausreichend großen Bildschirmen beim Scrollen stehen -->
             <div data-kopf class="z-20 border-b border-accent bg-bg pt-12 pb-16 fest:sticky fest:top-20.25 fest:pt-6 fest:pb-8">
-                <a href="/" class="group inline-flex min-h-11 items-center gap-3 text-md text-muted transition-colors duration-200 hover:text-ink focus-visible:text-ink">
+                <a href="/" data-link class="group inline-flex min-h-11 items-center gap-3 text-md text-muted transition-colors duration-200 hover:text-ink focus-visible:text-ink">
                     <svg
                         aria-hidden="true"
                         class="size-6 stroke-accent transition-transform duration-300 group-hover:-translate-x-1 group-focus-visible:-translate-x-1 motion-reduce:transition-none"
@@ -164,14 +154,6 @@
                 </div>
             </div>
         </main>
-
-        <footer class="border-t border-line">
-            <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-6 py-8 text-sm text-muted">
-                <span>Sandbox zum Projekt-Call</span>
-                <span>Beispiele zum Ausprobieren, nicht für die Produktion</span>
-            </div>
-        </footer>
-
-        <script type="module" src="./main.ts"></script>
-    </body>
-</html>
+        `;
+  }
+}
