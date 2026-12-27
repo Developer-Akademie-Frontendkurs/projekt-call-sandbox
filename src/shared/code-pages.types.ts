@@ -6,6 +6,7 @@ export type learning = {
 export type codePage = {
   nr: string;
   title: string;
+  path: string;
   short_description: string;
   created_at: string;
   updated_at: string;

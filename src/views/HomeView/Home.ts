@@ -16,7 +16,6 @@ export class HomeView extends AbstractView {
     const tocContainer = document.getElementById('toc');
     for (const singleCodePage of code_pages) {
       if (!tocContainer) return;
-      console.log(singleCodePage);
       tocContainer.innerHTML += codePageHtml(singleCodePage);
     }
   }

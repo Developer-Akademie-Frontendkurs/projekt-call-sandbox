@@ -2,6 +2,7 @@
   {
     "nr": "01",
     "title": "XSS - Cross-Site Scripting",
+    "path": "xss",
     "short_description": "XSS (Cross-Site Scripting) ist eine Sicherheitslücke, bei der Angreifer schädlichen Code in eine Website einschleusen können.",
     "created_at": "23.12.2026",
     "updated_at": "23.12.2026",
@@ -26,6 +27,7 @@
   {
     "nr": "02",
     "title": "Test 2",
+    "path": "test",
     "short_description": "Test 2 Kurzbeschreibung",
     "created_at": "26.12.2026",
     "updated_at": "26.12.2026",

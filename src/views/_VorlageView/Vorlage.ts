@@ -1,12 +1,14 @@
 /**
- * Vorlage für ein neues Thema. So legst du eins an:
- * 1. Ordner kopieren, z. B. nach src/views/CsrfView, und Datei + Klasse umbenennen (CsrfView).
- * 2. Platzhalter in [eckigen Klammern] ersetzen, Beispiel in demo.html und script.js schreiben.
- * 3. Route in src/main.ts eintragen und Eintrag mit data-link in src/views/HomeView/Home.ts ergänzen.
+ * Vorlage für ein neues Thema. So legst du eins an (oder lass es den Skill /neues-thema machen):
+ * 1. Eintrag mit allen Texten in src/data/code-pages.json ergänzen. Die Startseite verlinkt ihn automatisch.
+ * 2. Ordner kopieren, z. B. nach src/views/CsrfView, und Datei + Klasse umbenennen (Csrf.ts, CsrfView).
+ * 3. Die Platzhalter in `page` durch getCodePage('csrf') aus src/shared/code-pages.ts ersetzen.
+ * 4. Beispiel in demo.html und script.js schreiben und die Route in src/main.ts eintragen.
  * Diese Vorlage selbst ist nur im Dev-Server unter /_vorlage erreichbar.
  */
 import { zeigeBeispiel } from '../../shared/beispiel';
 import { initInhaltsverzeichnis } from '../../shared/inhaltsverzeichnis';
+import type { codePage } from '../../shared/code-pages.types';
 import AbstractView from '../AbstractView';
 
 // Diese Dateien laufen als Beispiel und erscheinen bearbeitbar unter „Im Code“.
@@ -14,11 +16,28 @@ import AbstractView from '../AbstractView';
 import html from './demo.html?raw';
 import js from './script.js?raw';
 
+// In einem echten Thema stattdessen: const page = getCodePage('csrf');
+const page: codePage = {
+  nr: '[Nr.]',
+  title: '[Titel des Themas]',
+  path: '_vorlage',
+  short_description: '[Ein Satz: Was zeigt diese Seite, und warum ist das im Projekt wichtig?]',
+  created_at: '[TT.MM.JJJJ]',
+  updated_at: '[TT.MM.JJJJ]',
+  description: '[Das Problem in zwei bis vier Sätzen. Erst die Situation aus dem Projekt, dann was dabei schiefgehen kann. Fachbegriffe beim ersten Auftreten kurz erklären.]',
+  instruction: '[Kurze Anleitung: Was soll man eingeben oder anklicken, und worauf soll man achten?]',
+  code_note: '[Ein Satz dazu, welche Stelle im Code entscheidend ist.]',
+  learnings: [
+    { title: '[Merksatz 1]', description: '[Kurze Begründung]' },
+    { title: '[Merksatz 2]', description: '[Kurze Begründung]' },
+    { title: '[Merksatz 3]', description: '[Kurze Begründung]' },
+  ],
+};
+
 export class VorlageView extends AbstractView {
   constructor() {
     super();
-    // TODO: Titel der Seite setzen
-    this.setTitle('[Titel des Themas] – Coding Sandbox');
+    this.setTitle(`${page.title} – Coding Sandbox`);
   }
 
   afterRender(): void {
@@ -47,17 +66,14 @@ export class VorlageView extends AbstractView {
 
                 <div class="mt-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 fest:mt-6">
                     <div class="max-w-3xl flex-1 basis-80">
-                        <!--TODO: Nr. und Titel eintragen-->
-                        <span class="mb-4 block text-lg text-accent tabular-nums">[Nr.]</span>
-                        <h1 class="text-4xl leading-none font-light tracking-tighter text-balance md:text-6xl">[Titel des Themas]</h1>
+                        <span class="mb-4 block text-lg text-accent tabular-nums">${page.nr}</span>
+                        <h1 class="text-4xl leading-none font-light tracking-tighter text-balance md:text-6xl">${page.title}</h1>
                         <div class="mt-6 flex flex-wrap gap-x-6 text-md text-muted tabular-nums">
-                            <!--TODO: "Erstellt am" und "Zuletzt geändert am" anpassen-->
-                            <span>Erstellt am [TT.MM.JJJJ]</span>
-                            <span>Zuletzt geändert am [TT.MM.JJJJ]</span>
+                            <span>Erstellt am ${page.created_at}</span>
+                            <span>Zuletzt geändert am ${page.updated_at}</span>
                         </div>
                     </div>
-                    <!--TODO: Kurzbeschreibung anpassen-->
-                    <p class="basis-80 text-lg text-pretty text-muted">[Ein Satz: Was zeigt diese Seite, und warum ist das im Projekt wichtig?]</p>
+                    <p class="basis-80 text-lg text-pretty text-muted">${page.short_description}</p>
                 </div>
             </div>
 
@@ -76,17 +92,12 @@ export class VorlageView extends AbstractView {
                 <div class="flex min-w-0 flex-col gap-24">
                     <section id="thema" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Worum es geht</h2>
-                        <!--Beschreibung anpassen-->
-                        <p class="max-w-2xl text-lg text-pretty">
-                            [Das Problem in zwei bis vier Sätzen. Erst die Situation aus dem Projekt, dann was dabei schiefgehen kann. Fachbegriffe beim ersten Auftreten kurz
-                            erklären.]
-                        </p>
+                        <p class="max-w-2xl text-lg text-pretty">${page.description}</p>
                     </section>
 
                     <section id="ausprobieren" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Ausprobieren und Beispiel</h2>
-                        <!--TODO: Kurzanleitung Umsetzung-->
-                        <p class="max-w-2xl text-lg text-pretty">[Kurze Anleitung: Was soll man eingeben oder anklicken, und worauf soll man achten?]</p>
+                        <p class="max-w-2xl text-lg text-pretty">${page.instruction}</p>
                         <!-- Führt demo.html und script.js aus, siehe afterRender() -->
                         <playground-preview project="projekt" class="mt-8 h-60 border border-line bg-surface">
                             <p class="p-10 text-muted">Beispiel wird geladen …</p>
@@ -95,8 +106,7 @@ export class VorlageView extends AbstractView {
 
                     <section id="code" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Im Code</h2>
-                        <!--TODO: Welche Stelle im Code ist entscheidend?-->
-                        <p class="max-w-2xl text-lg text-pretty">[Ein Satz dazu, welche Stelle im Code entscheidend ist.]</p>
+                        <p class="max-w-2xl text-lg text-pretty">${page.code_note}</p>
                         <!-- Derselbe Code zum Bearbeiten: Änderungen erscheinen oben im Beispiel -->
                         <playground-project id="projekt"></playground-project>
                         <div class="mt-8">
@@ -149,19 +159,15 @@ export class VorlageView extends AbstractView {
                     <section id="merken" class="scroll-mt-(--anker)">
                         <h2 class="mb-6 text-3xl font-medium tracking-tight">Merken</h2>
                         <ul class="border-t border-line">
+                            ${page.learnings
+                              .map(
+                                (learning) => /*html*/ `
                             <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
-                              <!--TODO: Merksätze und Begründungen anpassen-->
-                                <span class="flex-1 basis-56 text-lg">[Merksatz 1]</span>
-                                <span class="flex-2 basis-80 text-pretty text-muted">[Kurze Begründung]</span>
-                            </li>
-                            <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
-                                <span class="flex-1 basis-56 text-lg">[Merksatz 2]</span>
-                                <span class="flex-2 basis-80 text-pretty text-muted">[Kurze Begründung]</span>
-                            </li>
-                            <li class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
-                                <span class="flex-1 basis-56 text-lg">[Merksatz 3]</span>
-                                <span class="flex-2 basis-80 text-pretty text-muted">[Kurze Begründung]</span>
-                            </li>
+                                <span class="flex-1 basis-56 text-lg">${learning.title}</span>
+                                <span class="flex-2 basis-80 text-pretty text-muted">${learning.description}</span>
+                            </li>`,
+                              )
+                              .join('')}
                         </ul>
                     </section>
                 </div>

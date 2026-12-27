@@ -3,7 +3,7 @@ import { codePage } from '../../shared/code-pages.types';
 export function codePageHtml(codePage: codePage): string {
   return /*html*/ `
     <a
-      href="/xss"
+    href="/${codePage.path}"
       class="group/zeile flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-4.5 transition-colors duration-200 group-hover/liste:text-muted hover:text-accent"
       data-link
       >
