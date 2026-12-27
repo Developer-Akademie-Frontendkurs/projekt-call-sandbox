@@ -23,30 +23,5 @@
         "description": "kurze Beschreibung 3"
       }
     ]
-  },
-  {
-    "nr": "02",
-    "title": "Test 2",
-    "path": "test",
-    "short_description": "Test 2 Kurzbeschreibung",
-    "created_at": "26.12.2026",
-    "updated_at": "26.12.2026",
-    "description": "Test 2 Beschreibung",
-    "instruction": "Anleitung für den Code",
-    "code_note": "Welche Stelle im Code ist entscheidend?",
-    "learnings": [
-      {
-        "title": "Merksatz 1",
-        "description": "kurze Beschreibung 1"
-      },
-      {
-        "title": "Merksatz ",
-        "description": "kurze Beschreibung 2"
-      },
-      {
-        "title": "Merksatz 3",
-        "description": "kurze Beschreibung 3"
-      }
-    ]
   }
 ]

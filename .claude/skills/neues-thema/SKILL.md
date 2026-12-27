@@ -21,17 +21,19 @@ Warte auf die Antwort, bevor du Dateien anlegst. Sagt die Person, dass du selbst
 
 ## 2. Namen festlegen
 
-Am Beispiel CSRF:
+Ordner, Dateien, Klassen und `path` bekommen englische Namen, auch wenn die Anfrage und der Seitentitel deutsch sind. So bleiben die Namen im Projekt einheitlich. Übersetze das Thema sinngemäß und kurz, statt den Titel zu übernehmen: Aus „Daten aus Supabase abrufen“ wird `supabase-fetch-data`, nicht `supabase-daten-abrufen`. Alle Namen leiten sich vom selben englischen Begriff ab:
 
-| Was | Schema | Beispiel |
-| --- | --- | --- |
-| `path` im JSON | klein, mit Bindestrichen, ohne `/` | `csrf` |
-| Route | `/` + `path` | `/csrf` |
-| Ordner | PascalCase + `View` | `src/views/CsrfView/` |
-| Datei | PascalCase | `Csrf.ts` |
-| Klasse | PascalCase + `View` | `CsrfView` |
+| Was | Schema | CSRF | Formulare prüfen |
+| --- | --- | --- | --- |
+| `path` im JSON | klein, mit Bindestrichen, ohne `/` | `csrf` | `form-validation` |
+| Route | `/` + `path` | `/csrf` | `/form-validation` |
+| Ordner | PascalCase + `View` | `src/views/CsrfView/` | `src/views/FormValidationView/` |
+| Datei | PascalCase | `Csrf.ts` | `FormValidation.ts` |
+| Klasse | PascalCase + `View` | `CsrfView` | `FormValidationView` |
 
-Prüfe, ob `path`, Route oder Ordner schon existieren. Gibt es das Thema bereits, frage nach, statt etwas zu überschreiben.
+Das gilt auch für zusätzliche Dateien im Ordner, z. B. `server.js` oder `styles.css`. Deutsch bleiben die Texte auf der Seite und die Namen im Beispielcode (siehe Schritt 5), denn die lesen die Lernenden.
+
+Prüfe, ob `path`, Route oder Ordner schon existieren. Vergleiche auch die `title` im JSON, denn ältere Seiten können deutsche Namen haben. Gibt es das Thema bereits, frage nach, statt etwas zu überschreiben.
 
 ## 3. JSON-Eintrag ergänzen
 
@@ -74,9 +76,9 @@ Das Markup bleibt, wie es ist: `shared/beispiel.ts` und `shared/inhaltsverzeichn
 
 **Problem und Lösung nebeneinander zeigen**, beide mit derselben Eingabe oder Aktion, damit der Unterschied sofort sichtbar ist. Hat das Thema keinen Problemfall, zeige das Konzept so, dass man seine Wirkung sieht. Beschrifte die beiden Ausgaben sichtbar, z. B. `<label for="unsicher">Unsicher</label>` vor `<output id="unsicher"></output>`.
 
-- **Klein halten:** je Datei etwa 25 Zeilen, mit Simulation bis etwa 35, nur Code zum Thema, sprechende deutsche Namen. Kommentare nur an der entscheidenden Stelle und an Simulationen.
+- **Klein halten:** je Datei etwa 25 Zeilen, mit Simulation bis etwa 35, nur Code zum Thema, sprechende deutsche Namen für Variablen, Funktionen und ids. Kommentare nur an der entscheidenden Stelle und an Simulationen.
 - **Technischer Rahmen:** `demo.html` enthält nur den Inhalt des `<body>`. Gerüst, Grundstile und `script.js` (als Modul) bindet `shared/beispiel.ts` ein. Inline-Handler wie `onclick="..."` sehen Funktionen aus dem Modul nicht, nimm `addEventListener`.
-- **Gestaltung:** `label`, `input`, `textarea`, `select`, `button` und `output` sind in `src/shared/beispiel.css` schon gestaltet. Reicht das nicht, lege eine `.css`-Datei in den Ordner, importiere sie mit `?raw` und übergib sie in `afterRender()` an `zeigeBeispiel()`. Farben nur über `var(--ink)`, `var(--muted)`, `var(--accent)`, `var(--line)`, `var(--surface)`, `var(--bg)`, damit Hell und Dunkel funktionieren.
+- **Gestaltung:** `label`, `input`, `textarea`, `select`, `button` und `output` sind in `src/shared/beispiel.css` schon gestaltet. Reicht das nicht, lege eine `.css`-Datei mit englischem Namen in den Ordner, importiere sie mit `?raw` und übergib sie in `afterRender()` an `zeigeBeispiel()`. Farben nur über `var(--ink)`, `var(--muted)`, `var(--accent)`, `var(--line)`, `var(--surface)`, `var(--bg)`, damit Hell und Dunkel funktionieren.
 - **Ohne Backend:** Server, Datenbank oder fremde Seiten im Skript simulieren und im Kommentar als Simulation kennzeichnen. Die Vorschau ist ein iframe auf fremder Domain, verlass dich dort nicht auf Cookies oder `localStorage`.
 - **Ergebnisse auf der Seite zeigen**, nicht über `alert()` oder nur in der Konsole.
 - **Sicherheitsthemen:** Der Angriff bleibt harmlos und wirkt nur in der Vorschau, z. B. ein geänderter Text. Per `innerHTML` eingefügte `<script>`-Tags führt der Browser nicht aus, `<img src="x" onerror="...">` schon.
