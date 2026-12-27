@@ -1,4 +1,6 @@
-export function codePageHtml(codePage): string {
+import { codePage } from '../../shared/code-pages.types';
+
+export function codePageHtml(codePage: codePage): string {
   return /*html*/ `
     <a
       href="/xss"
@@ -10,7 +12,7 @@ export function codePageHtml(codePage): string {
         <span class="text-2xl font-light tracking-tight md:text-4xl">${codePage.title}</span>
         <span class="flex flex-wrap gap-x-6 text-md text-muted tabular-nums">
           <span>Erstellt am ${codePage.created_at}</span>
-          <span>Zuletzt geändert am ${codePage.opdated_at}</span>
+          <span>Zuletzt geändert am ${codePage.updated_at}</span>
         </span>
       </span>
       <span class="basis-90 text-lg text-muted">${codePage.short_description}</span>

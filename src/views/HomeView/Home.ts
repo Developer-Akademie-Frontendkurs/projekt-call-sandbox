@@ -13,13 +13,11 @@ export class HomeView extends AbstractView {
   }
 
   renderCodePages(): void {
-    for (let codePageIndex = 0; codePageIndex <= code_pages.length; codePageIndex++) {
-      const tocContainer = document.getElementById('toc');
-      const codePage = code_pages[codePageIndex];
-      console.log(codePage);
-      if (tocContainer && codePage) {
-        tocContainer.innerHTML += codePageHtml(codePage);
-      }
+    const tocContainer = document.getElementById('toc');
+    for (const singleCodePage of code_pages) {
+      if (!tocContainer) return;
+      console.log(singleCodePage);
+      tocContainer.innerHTML += codePageHtml(singleCodePage);
     }
   }
 
