@@ -78,3 +78,7 @@ output {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+p {
+  margin: 0;
+}

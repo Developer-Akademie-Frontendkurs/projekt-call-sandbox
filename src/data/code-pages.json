@@ -5,22 +5,34 @@
     "path": "xss",
     "short_description": "XSS (Cross-Site Scripting) ist eine Sicherheitslücke, bei der Angreifer schädlichen Code in eine Website einschleusen können.",
     "created_at": "23.12.2026",
-    "updated_at": "23.12.2026",
+    "updated_at": "30.12.2026",
     "description": "XSS wird meist über nicht ausreichend geprüfte oder maskierte Eingaben eingeführt, die eine Website später als Inhalt anzeigt – etwa in Kommentaren, Suchfeldern oder Profilen. Dadurch kann eingeschleuster JavaScript-Code im Browser ausgeführt werden, häufig bei der Person, die die manipulierte Seite oder den Inhalt aufruft.",
-    "instruction": "Anleitung für den Code",
+    "instruction": "1. Gib als Suchbegriff 'Käse' ein <br> 2. Gib als Name 'Bernd' ein <br> 3. Welche Beobachtung machst du? <br> 4. Jetzt gib als Suchbegriff '<span style=\"background-color: yellow\">&lt;a href=\"javascript:alert('Du wurdest gehackt!')\"&gt;Käse&lt;/a&gt;</span>' ein <br> 5. Jetzt gib als Namen '<span style=\"background-color: yellow\">&lt;a href=\"javascript:alert('Du wurdest gehackt!')\"&gt;Bernd&lt;/a&gt;</span>' ein <br> 6. Welche Beobachtung machst du? Analysiere den Code und erkläre, warum das so ist <br> 7. Gib nun denselben Code '<span style=\"background-color: yellow\">&lt;a href=\"javascript:alert('Du wurdest gehackt!')\"&gt;Bernd&lt;/a&gt;</span>' in das Feld 'Name (mit Encoding)' ein <br> 8. Was ist jetzt anders, obwohl auch hier innerHTML verwendet wird? Schau dir dazu die Funktion encodeHtml an",
     "code_note": "Welche Stelle im Code ist entscheidend?",
     "learnings": [
       {
-        "title": "Merksatz 1",
-        "description": "kurze Beschreibung 1"
+        "title": "Vertraue keiner Eingabe.",
+        "description": "Alles, was von außen kommt, kann Code enthalten: Formularfelder, URL-Parameter und auch Daten aus einer API oder Datenbank."
       },
       {
-        "title": "Merksatz ",
-        "description": "kurze Beschreibung 2"
+        "title": "innerHTML macht aus Text echtes HTML.",
+        "description": "Der Browser baut aus der Eingabe echte Elemente, zum Beispiel einen Link mit eingeschleustem JavaScript. Genau das ist im Feld „Name“ passiert."
       },
       {
-        "title": "Merksatz 3",
-        "description": "kurze Beschreibung 3"
+        "title": "Für reinen Text nimm textContent oder innerText.",
+        "description": "Beide zeigen die Eingabe als Text an, Tags werden nicht ausgeführt. Das ist die einfachste Lösung, wenn du kein HTML brauchst."
+      },
+      {
+        "title": "Muss es innerHTML sein, encode die Eingabe vorher.",
+        "description": "Aus &lt; wird &amp;lt; und aus &gt; wird &amp;gt;. Der Browser zeigt die Zeichen dann an, statt sie als Tag zu lesen."
+      },
+      {
+        "title": "Encode erst bei der Ausgabe.",
+        "description": "Speichere den Originaltext. Sonst wird leicht doppelt encodet und auf der Seite steht plötzlich &amp;lt; statt &lt;."
+      },
+      {
+        "title": "Encoding allein schützt keine Links.",
+        "description": "Setzt du eine Eingabe als href ein, bleibt javascript: trotz Encoding gefährlich. Prüfe die URL und erlaube zum Beispiel nur https:."
       }
     ]
   }

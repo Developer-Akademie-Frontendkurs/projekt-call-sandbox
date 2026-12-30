@@ -95,7 +95,7 @@ export class XssView extends AbstractView {
 
           <section id="ausprobieren" class="scroll-mt-(--anker)">
             <h2 class="mb-6 text-3xl font-medium tracking-tight">Ausprobieren und Beispiel</h2>
-            <p class="max-w-2xl text-lg text-pretty">${this.page.instruction}</p>
+            <p class="w-full text-lg text-pretty">${this.page.instruction}</p>
             <playground-preview project="projekt" class="mt-8 h-60 border border-line bg-surface">
               <p class="p-10 text-muted">Beispiel wird geladen …</p>
             </playground-preview>
