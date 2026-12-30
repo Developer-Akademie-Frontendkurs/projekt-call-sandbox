@@ -13,8 +13,8 @@ const routes: Route[] = [
     view: HomeView,
   },
   {
-    path: '/:path',
-    kind: 'dynamic',
+    path: '/xss',
+    kind: 'static',
     view: XssView,
   },
 ];

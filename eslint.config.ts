@@ -9,64 +9,67 @@ import { tailwind4 } from 'tailwind-csstree';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-    globalIgnores(['node_modules/**/*', 'dist/**/*', 'build/**/*', 'coverage/**/*']),
-    {
-        files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
-        plugins: { js },
-        extends: ['js/recommended'],
-        languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  globalIgnores(['node_modules/**/*', 'dist/**/*', 'build/**/*', 'coverage/**/*']),
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+    plugins: { js },
+    extends: ['js/recommended'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  },
+  {
+    files: ['src/**/*.{ts,mts,cts}'],
+    extends: tseslint.configs.strictTypeChecked,
+    languageOptions: {
+      parserOptions: {
+        project: true,
+        tsconfigRootDir: new URL('.', import.meta.url).pathname,
+      },
     },
-    {
-        files: ['src/**/*.{ts,mts,cts}'],
-        extends: tseslint.configs.strictTypeChecked,
-        languageOptions: {
-            parserOptions: {
-                project: true,
-                tsconfigRootDir: new URL('.', import.meta.url).pathname,
-            },
-        },
-        rules: {
-            '@typescript-eslint/explicit-function-return-type': 'error',
-        },
+    rules: {
+      '@typescript-eslint/explicit-function-return-type': 'error',
     },
-    {
-        files: ['**/*.json'],
-        plugins: { json },
-        language: 'json/json',
-        extends: ['json/recommended'],
+  },
+  {
+    files: ['**/*.json'],
+    ignores: ['**/tsconfig*.json'],
+    plugins: { json },
+    language: 'json/json',
+    extends: ['json/recommended'],
+  },
+  {
+    // TypeScript erlaubt in tsconfig.json Kommentare und Kommas am Ende
+    files: ['**/*.jsonc', '**/tsconfig*.json'],
+    plugins: { json },
+    language: 'json/jsonc',
+    languageOptions: { allowTrailingCommas: true },
+    extends: ['json/recommended'],
+  },
+  {
+    files: ['**/*.json5'],
+    plugins: { json },
+    language: 'json/json5',
+    extends: ['json/recommended'],
+  },
+  {
+    files: ['**/*.md'],
+    plugins: { markdown },
+    language: 'markdown/gfm',
+    extends: ['markdown/recommended'],
+  },
+  {
+    files: ['**/*.css'],
+    plugins: { css },
+    language: 'css/css',
+    languageOptions: { customSyntax: tailwind4 },
+    extends: ['css/recommended'],
+    rules: {
+      'css/no-unmatchable-selectors': 'off',
+      'css/no-duplicate-keyframe-selectors': 'off',
+      'css/use-baseline': ['error', { available: 'newly' }],
     },
-    {
-        files: ['**/*.jsonc'],
-        plugins: { json },
-        language: 'json/jsonc',
-        extends: ['json/recommended'],
-    },
-    {
-        files: ['**/*.json5'],
-        plugins: { json },
-        language: 'json/json5',
-        extends: ['json/recommended'],
-    },
-    {
-        files: ['**/*.md'],
-        plugins: { markdown },
-        language: 'markdown/gfm',
-        extends: ['markdown/recommended'],
-    },
-    {
-        files: ['**/*.css'],
-        plugins: { css },
-        language: 'css/css',
-        languageOptions: { customSyntax: tailwind4 },
-        extends: ['css/recommended'],
-        rules: {
-            'css/no-unmatchable-selectors': 'off',
-            'css/no-duplicate-keyframe-selectors': 'off',
-            'css/use-baseline': ['error', { available: 'newly' }],
-        },
-    },
-    {
-        ...eslintPluginPrettierRecommended,
-        files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
-    },
+  },
+  {
+    ...eslintPluginPrettierRecommended,
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+  },
 ]);

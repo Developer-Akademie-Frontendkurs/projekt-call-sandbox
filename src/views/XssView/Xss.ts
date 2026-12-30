@@ -1,18 +1,8 @@
-/**
- * Vorlage für ein neues Thema. So legst du eins an (oder lass es den Skill /neues-thema machen):
- * 1. Eintrag mit allen Texten in src/data/code-pages.json ergänzen. Die Startseite verlinkt ihn automatisch.
- * 2. Ordner kopieren, z. B. nach src/views/CsrfView, und Datei + Klasse umbenennen (Csrf.ts, CsrfView).
- * 3. Die Platzhalter in `page` durch getCodePage('csrf') aus src/shared/code-pages.ts ersetzen.
- * 4. Beispiel in demo.html und script.js schreiben und die Route in src/main.ts eintragen.
- * Diese Vorlage selbst ist nur im Dev-Server unter /_vorlage erreichbar.
- */
 import { zeigeBeispiel } from '../../shared/beispiel';
 import { initInhaltsverzeichnis } from '../../shared/inhaltsverzeichnis';
+import { getCodePage } from '../../shared/code-pages';
 import type { codePage } from '../../shared/code-pages.types';
 import AbstractView from '../AbstractView';
-import { Params } from '../../router/router.interface';
-import code_pagesJson from '../../data/code-pages.json' with { type: 'json' };
-const code_pages = code_pagesJson as codePage[];
 
 // Diese Dateien laufen als Beispiel und erscheinen bearbeitbar unter „Im Code“.
 // Weitere .js- oder .css-Dateien hier importieren und unten an zeigeBeispiel() übergeben.
@@ -20,23 +10,11 @@ import html from './demo.html?raw';
 import js from './script.js?raw';
 
 export class XssView extends AbstractView {
-  page: codePage;
+  page: codePage = getCodePage('xss');
 
-  constructor(params: Params) {
-    super(params);
-    if (!params.path) {
-      throw new Error('Pfad darf nicht undefined sein.');
-    }
-    this.page = this.getPage(params.path);
+  constructor() {
+    super();
     this.setTitle(`${this.page.title} – Coding Sandbox`);
-  }
-
-  getPage(path: string): codePage {
-    const foundPage = code_pages.find((page) => page.path === path);
-    if (!foundPage) {
-      throw new Error(`Es wurde keine Page mit dem Pfad "${path}" gefunden!`);
-    }
-    return foundPage;
   }
 
   afterRender(): void {
